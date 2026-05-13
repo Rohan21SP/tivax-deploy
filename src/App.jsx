@@ -10,7 +10,7 @@ import {
   AreaChart, Area, LineChart, Line, BarChart, Bar,
   XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid
 } from "recharts";
-import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 
 // ── Brand tokens ───────────────────────────────────────────────────────────
 const C = {
@@ -1146,10 +1146,11 @@ export default function App() {
   const go = (p) => { setPage(p); window.scrollTo({ top: 0, behavior: "instant" }); };
   const pages = { freight: FreightPage, fleet: FleetPage, gps: GPSPage, aggregator: AggregatorPage, ai: AIPage };
   const Page = pages[page];
-  if (Page) return <><Nav go={go} page={page} /><Page go={go} /></>;
+  if (Page) return <><Nav go={go} page={page} /><Page go={go} /><SpeedInsights /></>;
   return (
     <div style={{ fontFamily: "Inter, sans-serif", background: C.navyDark, color: C.white }}>
       <Nav go={go} page={page} /><HomePage go={go} />
+      <SpeedInsights />
     </div>
   );
 }
