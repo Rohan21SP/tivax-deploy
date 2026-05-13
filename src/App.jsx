@@ -10,7 +10,6 @@ import {
   AreaChart, Area, LineChart, Line, BarChart, Bar,
   XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid
 } from "recharts";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 
 // ── Brand tokens ───────────────────────────────────────────────────────────
 const C = {
